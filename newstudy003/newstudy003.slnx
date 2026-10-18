@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../syudy006.c/syudy006.c.vcxproj" Id="2a710e1e-751a-473b-8a03-e075d8d6b7a7" />
+  <Project Path="newstudy003.vcxproj" Id="fe5d0f36-655e-4105-8e26-b08c20472ad9" />
+</Solution>
