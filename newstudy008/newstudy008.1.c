@@ -313,57 +313,362 @@
 //
 
 
+//#include<stdio.h>
+//int main()
+//{
+//	char input = 0;
+//	printf("input:");
+//	scanf("%c", &input);
+//	switch (input)
+//	{
+//	case 'a':
+//	case 'A':
+//		printf("90~100");
+//		break;
+//	case 'b':
+//	case 'B':
+//		printf("80-89");
+//		break;
+//	case 'c':
+//	case 'C':
+//		printf("70-79");
+//		break;
+//	case 'd':
+//	case 'D':
+//		printf("60-69");
+//		break;
+//	default:
+//		printf("<60");
+//		break;
+//
+//	}
+//	return 0;
+//}
+//
+
+//#include<stdio.h>
+//int main()
+//{
+//
+//	int year, month;
+//	printf("input:\n");
+//	scanf("%d%d", &year,&month);
+//	switch (month)
+//	{
+//	case 1:
+//	case 3:
+//	case 5:
+//	case 7:
+//	case 8:
+//	case 10:
+//	case 12:
+//		printf("%d\n", 31);
+//		break;
+//	case 4:
+//	case 6:
+//	case 9:
+//	case 11:
+//		printf("%d\n", 30);
+//		break;
+//		case 2:
+//			if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+//			{
+//				printf("%d\n", 28);
+//				break;
+//			}
+//			else
+//			{
+//				printf("%d\n", 29);
+//				break;
+//			}
+//	}
+//	return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int year, month, day;
+//    int sum;
+//    printf("input:");
+//    scanf("%d %d %d", &year, &month, &day);
+//    sum = day;
+//    switch (month)
+//    {                //把顺序倒过来保证把之前的所有天数假加起来
+//    case 12:
+//        sum += 30;  /* 加上11月的天数 */
+//    case 11:
+//        sum += 31;  /* 加上10月的天数 */
+//    case 10:
+//        sum += 30;  /* 加上9月的天数 */
+//    case 9:
+//        sum += 31;  /* 加上8月的天数 */
+//    case 8:
+//        sum += 31;  /* 加上7月的天数 */
+//    case 7:
+//        sum += 30;  /* 加上6月的天数 */
+//    case 6:
+//        sum += 31;  /* 加上5月的天数 */
+//    case 5:
+//        sum += 30;  /* 加上4月的天数 */
+//    case 4:
+//        sum += 31;  /* 加上3月的天数 */
+//    case 3:
+//        sum += 28;  /* 先按平年计算2月 */
+//    case 2:
+//        sum += 31;  /* 加上1月的天数 */
+//    case 1:
+//        break;
+//    default:
+//        printf("cuowu\n");
+//        return 0;
+//    }
+//    if (month > 2 &&
+//        ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0))
+//    {
+//        sum++;
+//    }
+//    printf("the %d\n",sum);
+//    return 0;
+//}
+
+#include <stdio.h>
+
+//int main()
+//{
+//    int a, b, c, d, temp;
+//    printf("input:");
+//    scanf("%d %d %d %d", &a, &b, &c, &d);
+//    if (a > b)
+//    {
+//        temp = a;
+//        a = b;
+//        b = temp;
+//    }
+//    if (b > c)
+//    {
+//        temp = b;
+//        b = c;
+//        c = temp;
+//    }
+//    if (c > d)
+//    {
+//        temp = c;
+//        c = d;
+//        d = temp;
+//    }
+//    if (a > b)
+//    {
+//        temp = a;
+//        a = b;
+//        b = temp;
+//    }
+//
+//    if (b > c)
+//    {
+//        temp = b;
+//        b = c;
+//        c = temp;
+//    }
+//    if (a > b)
+//    {
+//        temp = a;
+//        a = b;
+//        b = temp;
+//    }
+//    printf("%d %d %d %d\n", a, b, c, d);
+//    return 0;
+//}
+//
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	int x = 0;
+//	int r = 1;
+//	printf("input:");
+//	scanf("%d", &x);
+//	for(i=1;i<=x;i++)
+//	{
+//		r = r * 2;
+//	}
+//	printf("%d", r);
+//	return 0;
+//}
 
 
+
+//
+//int bin_search(int arr[], int left, int right, int key)
+//{
+//	int mid = 0;
+//	while (left <= right)
+//	{
+//
+//		mid = left + (right - left) / 2;
+//		if (arr[mid] == key)
+//			return mid;
+//		else
+//			if (arr[mid] > key)
+//				right = mid - 1;
+//			else
+//				left = mid + 1;
+//	}
+//	return -1;
+//	
+//}
+//
+//#include<stdio.h>
+//int main() 
+//{
+//	int arr[10] = { 1,2,3,4,5,6,7,8,9,10 };
+//	int index, key;
+//	int left = 0;
+//	int right = 9;
+//	printf("请输入你想要查找的数:");
+//	scanf("%d", &key);
+//	index= bin_search(arr,left,right,key);
+//	if (index == -1)
+//		printf("没找到");
+//	else
+//		printf("下标是%d", index);
+//	return 0;
+//}
+//
+//#include<stdio.h>
+//int main()
+//{
+//	int i, j,n,m;
+//	scanf("%d", &m);
+//	for (i=1;i<=m;i++)
+//	{
+//		for (j=1;j<=i;j++)
+//		{
+//			n = i * j;
+//			printf("%d*%d=%d   ", i, j, n);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+
+
+//#include<stdio.h>
+//int main()
+//{
+//	int year = 0;
+//	scanf("%d", &year);
+//	if ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)
+//	printf("闰年");
+//	else
+//		printf("不是闰年");
+//	return 0;
+//}
+
+
+//int is_prime(int x)
+//
+//{
+//	int a = 0;
+//	int i = 0;
+//	i > 1 && i < x;
+//	for (i = 2;i < x;i++)
+//	{
+//		if (x % i == 0)
+//			return 0;
+//	}
+//	return 1;
+// }
+//#include<stdio.h>
+//int main()
+//{
+//	 int a = 0;
+//	 int de = 0;
+//	 printf("请输入：");
+//	 scanf("%d", &a);
+//	 de = is_prime(a);
+//	 if (de == 1)
+//	 {
+//		 printf("%d是素数\n", a);
+//	 }
+//	 else 
+//		 printf("%d不是素数\n", a);
+//	 for (a = 100;a <= 200;a++)
+//	 {
+//		 de = is_prime(a);
+//		 if (de == 1)
+//		 {
+//			 printf("%d\n", a);
+//		 }
+//	 }
+//	 printf("\n");
+//	return 0;
+//}
+//
+//
+//#include<stdio.h>
+//
+//void reverse(int arr[])
+//{
+//	int i = 0;
+//	for (i=0;i<5;i++)
+//	{
+//		int temp = 0;
+//		temp = arr[i];
+//		arr[i] = arr[9 - i];
+//		arr[9 - i] = temp;
+//		}
+//}
+//int main()
+//{
+//	int arr[10] = { 0 };
+//	int i = 0;
+//
+//	for (i = 0; i < 10; i++)
+//	{
+//		arr[i] = i + 1;
+//	} 
+//
+//	reverse(arr);
+//
+//	for (i = 0; i < 10; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}
+//
+//	return 0;
+//}
+//
+//#include <stdio.h>
+//int main()
+//{
+//    int i = 0;
+//    int arr[] = { 1,2,3,4,5,6,7,8,9,10 };
+//    for (i = 0; i <= 12; i++)
+//    {
+//        arr[i] = 0;
+//        printf("hello bit\n");
+//    }
+//    return 0;
+//}
+//
+//
+//
+
+
+//喝汽水
 #include<stdio.h>
 int main()
 {
-	int n;
-	int ch;
-
-	scanf("%d", &n);
-	getchar();
-	ch = getchar();
-	printf("%d",n);
-	printf("%c",ch);
+	int n = 0;
+	int m = 0;
+	int sum = 0;
+	printf("有多少钱:");
+	scanf("%d",&n);
+	m = n / 1;
+	sum = m / 2 + m;
+	printf("%d", sum);
 	return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

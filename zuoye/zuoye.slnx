@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="zuoye.vcxproj" Id="fc6c216d-471e-4dce-8baa-8b2541356983" />
+</Solution>

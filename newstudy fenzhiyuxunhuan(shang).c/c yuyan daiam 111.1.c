@@ -827,3 +827,44 @@
 //
 //    return 0;
 //}
+//#include <stdio.h>
+//
+//int main(void) 
+//{
+//    int n, i, flag = 1;         
+//    scanf("%d", &n);
+//    if (n < 2) flag = 0;
+//    for (i = 2; i < n; i++) {
+//        if (n % i == 0) {
+//            flag = 0;          
+//            break;              
+//        }
+//    }
+//    if (flag) printf("是素数\n");
+//    else      printf("不是素数\n");
+//    return 0;
+//}
+
+//#include<stdio.h>
+//int main()
+//{
+//    int s = 0;
+//    int n = 0;
+//    int i = 0;
+//    printf("input:");
+//    scanf("%d", &n);
+//    int temp = n;
+//    while (temp)
+//    {
+//       temp /= 10;
+//        s++;
+//    }
+//    temp = n;
+//    for (i = 0;i < s;i++)
+//    {
+//        temp = n % 10;
+//        n/= 10;
+//        printf("%d", temp);
+//    }
+//    return 0;
+//}
