@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="bisai.vcxproj" Id="d7e1e125-e9dc-478e-9ca7-d8795b8590f9" />
+</Solution>

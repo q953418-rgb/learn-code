@@ -154,43 +154,955 @@
 //	return 0;
 //}
 
-#include <stdio.h>
+//#include <stdio.h>
+//
+//int main(void)
+//{
+//    float a, b;
+//    char op;
+//
+//    printf("input:");
+//    scanf("%f", &a);
+//    while (scanf(" %c", &op) == 1)
+//    {
+//        if (op == '=')
+//            break;
+//        scanf("%f", &b);
+//        switch (op)
+//        {
+//        case '+':
+//            a = a + b;
+//            break;
+//        case '-':
+//            a = a - b;
+//            break;
+//        case '*':
+//            a = a * b;
+//            break;
+//        case '/':
+//            if (b == 0)
+//            {
+//                printf("no 0\n");
+//                return 0;
+//            }
+//            a = a / b;
+//            break;
+//        default:
+//         printf("cuowu\n");
+//            return 0;
+//        } }
+//    printf("%g\n", a);
+//    return 0;
+//}
+//#include<stdio.h>
+//int main() 
+//{
+//	int a, b, c;
+//	for (a = 1;a <=10;a+=6)
+//	{
+//		for (b = 0;b <=100;b++)
+//		{
+//			for (c = 0;c <=200;c++)
+//			{
+//				if ((a*100+b*10+c)== a * a * a + b * b * b + c * c * c)
+//				{
+//					printf("%d\n",a * 100 + b * 10 + c);
+//				}
+//			}
+//		}
+//	}
+//	return 0;
+//}
+//#include <stdio.h>
+//
+//int main(void)
+//{
+//    int a, b, c;
+//    int count = 0;
+//
+//    for (a = 0; a <= 8; a++)
+//    {
+//        for (b = 0; b <= 52; b++)
+//        {
+//            for (c = 0; c <= 50; c++)
+//            {
+//                if (6 * a + b + c == 52 &&
+//                    10 * a + b + 2 * c == 100)
+//                {
+//                    printf("A5：%d本，B5：%d本，16K：%d本\n", 6 * a, b, c);
+//                    count++;
+//                }
+//            }
+//        }
+//    }
+//    printf("共有%d组解\n", count);
+//
+//    return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int s = 0;
+//	int n = 1;
+//	int j = 0;
+//	int i = 0;
+//	for (i = 1;i <= 7;i++)
+//	{
+//		n = n * i;
+//		s = s + n;
+//		
+//			
+//	}
+//	printf("%d", s);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int s = 0; int n = 1; int j = 0; int i = 0;
+// for (i = 1;i <= 7;i++)
+//	{
+//		n = 1; for (j = 1;j <= i;j++)
+//		{
+//			n = n * j;
+//		}
+//		s = s + n;
+//	}
+//	printf("%d", s); return 0;
+//}
+//#include<stdio.h>
+//int fun()
+//{
+//	int i = 0;
+//	int j = 0;
+//	int n = 0;
+//	int s = 0;
+//	for (i = 1;i <= 7;i++)
+//	{
+//		n = 1;
+//		for (j = 1;j <= i;j++)
+//
+//		{
+//			n = n * j;
+//		}
+//		s = s + n;
+//	}
+//	return s;
+//}
+//
+//int main()
+//{
+//	int s = 0;
+//	s = fun();
+//	printf("%d", s); 
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int n = 0;
+//	int count = 0;
+//	int temp = 0;
+//	int s = 0;
+//	printf("input:");
+//	scanf("%d", &n);
+//	temp = n;
+//	while (temp!= 0)
+//	{
+//		temp = temp / 10;
+//		count++;
+//	}
+//	printf("%d位数\n", count);
+//	temp = n;
+//	while (temp != 0)
+//	{
+//		s = s + temp % 10;
+//		temp /= 10;
+//
+//	}
+//	printf("%d\n", s);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	int j = 0;
+//	int count = 0;
+//	int sum = 0;
+//	for (i = 1;i <= 1000;i++)
+//	{
+//		sum = 0;
+//		for (j = 1;j < i;j++)
+//		{
+//			if (i % j == 0)
+//				sum = sum + j;
+//		}
+//		if (sum == i)
+//		{
+//			printf("%d\n", i);
+//			count++;
+//		}
+//		if (count == 3)
+//			break;
+//	}
+//	return 0;
+//}
+//#include <stdio.h>
+//
+//int main()
+//{
+//    int gy, gb, n, m;
+//    scanf("%d%d", &n, &m);
+//    for (gy = m; gy >= 1; gy--)
+//    {
+//        if (n % gy == 0 && m % gy == 0)
+//            break;
+//    }
+//    for (gb = m; ; gb++)
+//    {
+//        if (gb % n == 0 && gb % m == 0)
+//            break;
+//    }
+//    printf("最大公约数是：%d\n", gy);
+//    printf("最小公倍数是：%d\n", gb);
+//    return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	double p = 0;
+//	int i = 0;
+//	int a = 2;
+//	double  n = 0;
+//	int x = 0;
+//	scanf("%d", &x);
+//	for (i = 0;i < x;i++)
+//	{
+//		n = n * 10 + 2;
+//		p = p + n;
+//
+//
+//	}
+//	printf("%f", p);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	double s = 0;
+//	double i = 0;
+//	int flag = 1;
+//	for(i=1.0;i<100;i++,flag*=-1)
+//	{
+//		s = s + (2 * i - 1) / (2 * i + 1)* flag;	
+//	}
+//	printf("%f", s);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	int j = 0;
+//	for (i=2;i<=8;i+=2)
+//	{
+//		for (j=1;j<=4;j++)
+//		{
+//			printf("%d\t", i * j);
+//
+//		}
+//		printf("\n");
+//	}
+//
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	int j = 0;
+//	
+//	int k = 0;
+//	for (i=500;i<=600;i++)
+//	{
+//		int flag = 0;
+//		for (j = 2;j<i;j++)
+//		{
+//			if (i % j == 0)
+//			{
+//				flag = 1;
+//				break;
+//			}
+//		}
+//		if (flag == 0)
+//		{
+//			printf("%d ", i);
+//			k++;
+//		}
+//	
+//		if (k % 5 == 0)
+//			printf("\n");
+//	}
+//	return 0;
+//}
+//#include <stdio.h>
+//
+//int main()
+//{
+//    int sunny;
+//    int rainy;
+//
+//    for (sunny = 0; sunny <= 8; sunny++)
+//    {
+//        rainy = 8 - sunny;
+//
+//        if (20 * sunny + 12 * rainy == 112)
+//        {
+//            printf("晴天 %d 天，雨天 %d 天\n", sunny, rainy);
+//            break;
+//        }
+//    }
+//
+//    return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int b = 0;
+//    char c[10] = { 0 };
+//    char* p = c;  // 用 p 接住 c 转换后的首元素地址，方便观察
+//
+//    if (scanf("%d%11s", &b, c) == 2)
+//    {
+//        printf("b = %d, c = %s\n", b, c);
+//    }
+//
+//    return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int a[12];
+//    for (int i = 0; i < 12; i++)
+//    {
+//        scanf("%d", &a[i]);
+//    }
+//    for (int i = 0; i < 12; i++)
+//    {
+//        printf("%d", a[i]);
+//        if ((i + 1) % 4 == 0)
+//            putchar('\n');
+//        else
+//            putchar(' ');
+//    }
+//    return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    double score[5];
+//    double sum = 0.0;
+//    printf("请输入 5 个学生的成绩：\n");
+//
+//    for (int i = 0; i < 5; i++)
+//    {
+//       scanf("%lf", &score[i]);
+//        sum += score[i];
+//    }
+//    double average = sum / 5;
+//    printf("平均分 = %.2f\n", average);
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//int main(void)
+//{
+//    int arr[] = { 8, 3, 6, 3, 9 };
+//    int len = sizeof(arr) / sizeof(arr[0]);
+//    int num;
+//    int i;
+//
+//    if (scanf("%d", &num) != 1)
+//    {
+//        return 0;
+//    }
+//
+//    for (i = 0; i < len; i++)
+//    {
+//        if (arr[i] == num)
+//        {
+//            printf("%d\n", i + 1);
+//            break;
+//        }
+//    }
+//
+//    if (i == len)
+//    {
+//        printf("not found\n");
+//    }
+//
+//    return 0;
+//}
+//#include <stdio.h>
+//void print_arr(const int *arr, int n)
+//{
+//    int i;
+//
+//    for (i = 0; i < n; i++)
+//    {
+//        printf("%d ", arr[i]);
+//    }
+//    printf("\n");
+//}
+//int main(void)
+//{
+//    int arr[101];
+//    int n, x, i, j, temp;
+//    printf("Enter the number of elements (1-100): ");
+//    if (scanf("%d", &n) != 1 || n < 1 || n > 100)
+//    {
+//        return 0;
+//    }
+//
+//    printf("Enter %d integers: ", n);
+//    for (i = 0; i < n; i++)
+//    {
+//        if (scanf("%d", &arr[i]) != 1)
+//        {
+//            return 0;
+//        }
+//    }
+//    for (i = 0; i < n - 1; i++)
+//    {
+//        for (j = 0; j < n - 1 - i; j++)
+//        {
+//            if (arr[j] > arr[j + 1])
+//            {
+//                temp = arr[j];
+//                arr[j] = arr[j + 1];
+//                arr[j + 1] = temp;
+//            }
+//        }
+//    }
+//
+//    printf("After sorting: ");
+//    print_arr(arr, n);
+//
+//    printf("Enter x: ");
+//    if (scanf("%d", &x) != 1)
+//    {
+//        return 0;
+//    }
+//    i = n - 1;
+//    while (i >= 0 && arr[i] > x)
+//    {
+//        arr[i + 1] = arr[i];
+//        i--;
+//    }
+//    arr[i + 1] = x;
+//    printf("After insertion: ");
+//    print_arr(arr, n + 1);
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//void sort(int arr[], int n)
+//{
+//    int i, j, temp;
+//
+//    for (i = 0; i < n - 1; i++)
+//    {
+//        for (j = 0; j < n - 1 - i; j++)
+//        {
+//            if (arr[j] > arr[j + 1])
+//            {
+//                temp = arr[j];
+//                arr[j] = arr[j + 1];
+//                arr[j + 1] = temp;
+//            }
+//        }
+//    }
+//}
+//
+//int main(void)
+//{
+//    int arr[101];
+//    int n, i, x;
+//    printf("Enter n (1-100): ");
+//    if (scanf("%d", &n) != 1 || n < 1 || n > 100)
+//        return 0;
+//    printf("Enter %d integers: ", n);
+//    for (i = 0; i < n; i++)
+//    {
+//        if (scanf("%d", &arr[i]) != 1)
+//            return 0;
+//    }
+//    sort(arr, n);
+//    printf("Sorted: ");
+//    for (i = 0; i < n; i++)
+//        printf("%d ", arr[i]);
+//    printf("\n");
+//
+//    printf("Enter x: ");
+//    if (scanf("%d", &x) != 1)
+//        return 0;
+//    i = n - 1;
+//    while (i >= 0 && arr[i] > x)
+//    {
+//        arr[i + 1] = arr[i];
+//        i--;
+//    }
+//    arr[i + 1] = x;
+//    n++;
+//    printf("After insertion: ");
+//    for (i = 0; i < n; i++)
+//        printf("%d ", arr[i]);
+//    printf("\n");
+//    return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int score[5][3];
+//    double avg[5];
+//    int i, j, sum;
+//    for (i = 0; i < 5; i++)
+//    {
+//        printf("Student %d (math physics ethics): ", i + 1);
+//        for (j = 0; j < 3; j++)
+//        {
+//            if (scanf("%d", &score[i][j]) != 1)
+//            {
+//                return 0;
+//            }
+//        }
+//    }
+//    for (i = 0; i < 5; i++)
+//    {
+//        sum = 0;
+//        for (j = 0; j < 3; j++)
+//        {
+//            sum += score[i][j];
+//        }
+//        avg[i] = sum / 3.0;
+//    }
+//    for (i = 0; i < 5; i++)
+//    {
+//        printf("Student %d average = %.2f\n", i + 1, avg[i]);
+//    }
+//    return 0;
+//}
 
-int main(void)
-{
-    float a, b;
-    char op;
-
-    printf("input:");
-    scanf("%f", &a);
-    while (scanf(" %c", &op) == 1)
-    {
-        if (op == '=')
-            break;
-        scanf("%f", &b);
-        switch (op)
-        {
-        case '+':
-            a = a + b;
-            break;
-        case '-':
-            a = a - b;
-            break;
-        case '*':
-            a = a * b;
-            break;
-        case '/':
-            if (b == 0)
-            {
-                printf("no 0\n");
-                return 0;
-            }
-            a = a / b;
-            break;
-        default:
-         printf("cuowu\n");
-            return 0;
-        } }
-    printf("%g\n", a);
-    return 0;
-}
+//#include<stdio.h>
+//#include<string.h>
+//int main()
+//{
+//	char a[10] = "abce345de";
+//	char b[20];
+//	int count = 0;
+//	//int len = sizeof(a) / sizeof(a[0]);
+//	int i ,j= 0;
+//	    for (i = 0;a[i]!='\0';i++)
+//		{
+//			b[i] = a[i];
+//		}
+//		for (j = 0;a[j] != '\0';j++, i++)
+//		{
+//			b[i] = a[j];
+//		}
+//		b[i] = '\0';
+//		printf("%s\n", b);
+//	char ch = getchar();
+//	for (i = 0;b[i] != '\0';i++)
+//	{
+//		if (ch == b[i])
+//			count++;
+//	}
+//	printf("%d", count);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	char str1[100], str2[100];
+//	int i = 0;
+//	int j = 0;
+//	scanf("%s", &str1);
+//	for (i = 0;str1[i] != '\0';i++)
+//	{
+//		if (str1[i] != '*')
+//		{
+//			str2[j] = str1[i];
+//			j++;
+//		}
+//		str2[j] = '\0';
+//	}
+//	printf("%s", str2);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	int count = 0;
+//	int a[20];
+//	for (i = 0;i < 12;i++)
+//	{
+//		scanf("%d", &a[i]);
+//		count++;
+//	}
+//	
+//	for (i = 0;i < 12;i++)
+//	{
+//		printf("%d ",a[i]);
+//		count++;
+//		if (count % 4 == 0)
+//			printf("\n");
+//	}
+//
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i = 0;
+//	float a[5];
+//	double sum=0;
+//	double avg=0;
+//	for (i = 0;i < 5;i++)
+//	{
+//		scanf("%f", &a[i]);
+//		sum += a[i];
+//	}
+//	avg = sum / 5;
+//	printf("%f", avg);
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int i,j = 0;
+//	int pri[100];
+//	int  count=0;
+//	for (i = 1;i <= 100;i++)
+//	{
+//		for (j = 2;j < i;j++)
+//		{
+//			if (i % j == 0)
+//				break;
+//		}
+//		if (i == j)
+//		{
+//			printf("%d\t", i);
+//			count++;
+//			if (count % 5 == 0)
+//				printf("\n");
+//		}
+//		
+//	}
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int arr[5] = { 8,4,5,9,2 };
+//	int len = sizeof(arr) / sizeof(arr[0]);
+//	int num;
+//	int i = 0;
+//	if (scanf("%d", &num) != 1)
+//	{
+//		return 0;
+//	}
+//	for (i = 0;i < len;i++)
+//	{
+//		if (arr[i] == num)
+//		{
+//			printf("%d", i + 1);
+//			break;
+//		}
+//	}
+//	if (i == len)
+//		printf("not found");
+//		return 0;
+//}
+//#include<stdio.h>
+//int* bubblesort(int* arr,int len)
+//{
+//	int i = 0;
+//	int j = 0;
+//	for (i = 0;i < len - 1;i++)
+//	{
+//		for(j=0;j<len-i-1;j++)
+//			if (arr[j] > arr[j + 1])
+//			{
+//				int temp = 0;
+//				temp = arr[j];
+//				arr[j] = arr[j + 1];
+//				arr[j + 1] = temp;
+//			}
+//	}
+//	return arr;
+//}
+// int sort(int* arr, int n,int len)
+//{
+//	int i = len - 1;  // 从最后一个有效元素开始
+//	while (i >= 0 && arr[i] > n)
+//	{
+//		arr[i + 1] = arr[i];  // 当前元素右移一格
+//		i--;
+//	}
+//	arr[i + 1] = n;
+//	return len + 1;
+//}
+//int main()
+//{
+//	int arr[6] = { 8,4,5,9,2 };
+//	int len = 5;
+//	for (int i = 0;i < len;i++)
+//	{
+//		printf("%d", arr[i]);
+//	}
+//	printf("\n");
+//    int*p= bubblesort(arr,len);
+//	for (int i = 0;i < len;i++)
+//	{
+//		printf("%d", arr[i]);
+//	}
+//	printf("\n");
+//	int n = 0;
+//	if (scanf("%d", &n) != 1)
+//	{
+//		return 0;
+//	}
+//	int c =sort(arr, n,len);
+//	for (int i = 0; i < c; i++)
+//	{
+//		printf("%d ", arr[i]);
+//	}
+//		return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	double arr[5][3];
+//	double num = 0;
+//	double avg[5] = {0};
+//	for (int i = 0;i < 5;i++)
+//	{
+//		num = 0;
+//		for (int j = 0;j < 3;j++)
+//		{
+//			scanf("%lf",&arr[i][j]);
+//			num += arr[i][j];
+//		}
+//		avg[i] = num / 3;
+//		printf("%lf", avg[i]);
+//		printf("\n");
+//	}
+//		return 0;
+//}
+//#include<stdio.h>
+//int judge(int x)
+//{
+//	int i = 0;
+//	int count = 0;
+//	for (i = 1;i < x;i++)
+//	{
+//		if (x % i == 0)
+//		{
+//			count = count + i;
+//		}
+//	}
+//	if (count == x)
+//		return 1;
+//	else
+//		return 0;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//	int r=judge(n);
+//	if (r == 1)
+//		printf("shi");
+//	else
+//		printf("bushi");
+//	return 0;
+//}
+//#include<stdio.h>
+//int fun(int x)
+//{
+//	if (x < 0)
+//		return -1;
+//	else if (x == 0)
+//		return 0;
+//	else
+//		return 1;
+//}
+//int main()
+//{
+//	int x, y;
+//	printf("x:");
+//	scanf("%d", &x);
+//	 y=fun(x);
+//	printf("x=%d,y=%d\n", x, y);
+//
+//	return 0;
+//}
+//#include <stdio.h>
+//
+//int main(void)
+//{
+//    int fun(int, int), a, b, c;
+//
+//    printf("Input\n");
+//    scanf("%d%d", &a, &b);
+//
+//    c = fun(a, b);
+//
+//    printf("%d\n", c);
+//    return 0;
+//}
+//
+//int fun(int i, int j)
+//{
+//    return j / 10 * 1000
+//        + i % 10 * 100
+//        + j % 10 * 10
+//        + i / 10;
+//}
+//#include <stdio.h>
+//
+//int fun(void)
+//{
+//    int i, n = 0;
+//
+//    for (i = 1; i <= 1000; i++)
+//    {
+//        if ((i % 7 == 0 && i % 11 != 0) ||
+//            (i % 11 == 0 && i % 7 != 0))
+//        {
+//            n++;
+//        }
+//    }
+//    return n;
+//}
+//int main(void)
+//{
+//    printf("%d\n", fun());
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//float fun(int x)
+//{
+//    int sum = 1;
+//    if (x == 0)
+//        return 1;
+// 
+//    for (int i = 1;i <= x;i++)
+//    {
+//        sum *= i;
+//   }
+//    return sum;
+//   
+//}
+//int main(void)
+//{
+//    int n,m ;
+//    scanf("%d%d", &m, &n);
+//    if (m <= n)
+//    {
+//        printf("请重新输入:");
+//        scanf("%d%d", &m, &n);
+//    }
+//    float r = fun(m) / (fun(n) * fun(m - n));
+//    printf("%f\n",r);
+//    return 0;
+////}
+//#include <stdio.h>
+//double fun3(int x)
+//{
+//    int i;
+//    int sign = 1;
+//    double sum = 0.0;
+//    for (i = 1; i <= x; i++)
+//    {
+//        sum += sign * (2.0 * i - 1) / (2 * i + 1);
+//        sign = -sign;
+//    }
+//    return sum;
+//}
+//int main(void)
+//{
+//    int x;
+//    double result;
+//    scanf("%d", &x);
+//    result = fun3(x);
+//    printf("%.6f\n", result);
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//char turn(int n, char ch)
+//{
+//    if (n)  
+//    {
+//        if (ch >= 'a' && ch <= 'z')
+//        {
+//            ch = ch - 'a' + 'A';
+//        }
+//    }
+//    else    
+//    {
+//        if (ch >= 'A' && ch <= 'Z')
+//        {
+//            ch = ch - 'A' + 'a';
+//        }
+//    }
+//
+//    return ch;
+//}
+//int main(void)
+//{
+//    int n;
+//    int i;
+//    char str[100];
+//    printf("请输入转换方式：\n");
+//    scanf("%d", &n);
+//    printf("请输入字符串：\n");
+//    scanf("%99s", str);
+//    for (i = 0; str[i] != '\0'; i++)
+//    {
+//        str[i] = turn(n, str[i]);
+//    }
+//    printf("%s\n", str);
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//void top(void)
+//{
+//    printf("   *     *  \n");
+//    printf("  ***   ***  \n");
+//    printf(" ***** ***** \n");
+//    printf("*************\n");
+//}
+//
+//void bottom(void)
+//{
+//    printf(" *********** \n");
+//    printf("  *********  \n");
+//    printf("   *******   \n");
+//    printf("    *****    \n");
+//    printf("     ***     \n");
+//    printf("      *      \n");
+//}
+//int main(void)
+//{
+//    top();
+//    bottom();
+//    return 0;
+//}
