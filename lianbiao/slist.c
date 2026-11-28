@@ -160,4 +160,3 @@ void SListDestroy(SLTNode** pphead)
 	}
 	*pphead = NULL;
 }
-

@@ -1106,3 +1106,377 @@
 //    bottom();
 //    return 0;
 //}
+//#include<stdio.h>
+//int add(int i)
+//{
+//	int j = 1;
+//	int sum = 0;
+//	for (j = 1;j <= i;j++)
+//	{
+//		sum = sum + j;
+//
+//	}
+//	return sum;
+//}
+//int mul(int n)
+//{
+//	int m = 1;
+//	int i = 0;
+//	for (i = 1;i <= n;i++)
+//	{
+//		m = m * add(i);
+//	}
+//	return m;
+//}
+//int main()
+//{
+//	int n = 0;
+//	int add = 0;
+//	scanf("%d", &n);
+//
+//	printf("%d",mul(n));
+//	return 0;
+//}
+//#include <stdio.h>
+//int add(int x)
+//{
+//    if (x <= 0) 
+//    {
+//        return 0;
+//    }
+//    if (x == 1)
+//    {
+//        return 1;
+//    }
+//    return x + add(x - 1);
+//}
+//int mul(int n)
+//{
+//    if (n <= 1)
+//    {
+//        return 1;
+//    }
+//    return mul(n - 1) * add(n);
+//}
+//int main() 
+//{
+//    int n;
+//    scanf("%d", &n);
+//    printf("%d\n", mul(n));
+//    return 0;
+//}
+//#include <stdio.h>
+//#define FUN(x) ((x) * (x) - 2 * (x) + 6)
+//int main()
+//{
+//	int a;
+//	scanf("%d", &a);
+//	printf("%d\n", FUN(a));
+//	printf("%d\n", FUN(a + 1));
+//	return 0;
+//}
+//#include<stdio.h>
+//float sum(n)
+//{
+//	int s = 0;
+//	if (n == 11)
+//	{
+//		return 0.11f;
+//	}
+//	else
+//		if (n == 10)
+//		{
+//			return 1.1f;
+//		}
+//		return sum(n+2) + sum(n + 1);
+//}
+//int main()
+//{
+//	int x = 0;
+//	for (x = 1; x <= 11; x++)
+//	{
+//		printf("第%d名客户获得：%.2f元\n", x, sum(x));
+//	}
+//	return 0;
+//}
+//#include<stdio.h>
+//int funmax(double *arr,int x)
+//{
+//	int  max = 0;
+//	for (int j = 0;j < x;j++)
+//	{
+//		if (arr[j] > arr[max])
+//		{
+//			max = j;
+//		}
+//	}
+//	return max;
+//}
+//int main()
+//{
+//	double arr[5];
+//	int i = 0;
+//	printf("input(5):");
+//	for (i = 0;i < 5;i++)
+//	{
+//		scanf("%lf", &arr[i]);
+//	}
+//	int r=funmax(arr,5);
+//	printf("%d", r);
+//	return 0;
+//}
+//#include<stdio.h>
+//int fun(int n)
+//{
+//	int sum = 0;
+//	int i = 0;
+//	int j = 0;
+//	for (i = 2;i <n ;i++)
+//	{
+//		for (j = 2;j < i;j++)
+//		{
+//			if (i % j == 0)
+//			{
+//				break;
+//			}
+//		}
+//		if (j == i)
+//			sum++;
+//}
+//	return sum ;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	printf("input:");
+//	scanf("%d", &n);
+//	printf("%d",fun(n));
+//	
+//	return 0;
+//}
+//#include <stdio.h>
+//void hanoi(int n, char from, char temp, char to)
+//{
+//    if (n == 1)
+//    {
+//        printf("将第1个盘子从 %c 移到 %c\n", from, to);
+//    }
+//    else
+//    {
+//    
+//        hanoi(n - 1, from, to, temp);
+//        printf("将第%d个盘子从 %c 移到 %c\n", n, from, to);
+//        hanoi(n - 1, temp, from, to);
+//    }
+//}
+//int main(void)
+//{
+//    int n = 0;
+//    printf("请输入盘子数量：");
+//    scanf("%d", &n);
+//    hanoi(n, 'A', 'B', 'C');
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//void tur(int n, char st[])
+//{
+//    int i = 0;
+//
+//    while (st[i] != '\0')
+//    {
+//        if (n) 
+//        {
+//            if (st[i] >= 'a' && st[i] <= 'z')
+//            {
+//                st[i] = st[i] - 'a' + 'A';
+//            }
+//        }
+//        else    
+//        {
+//            if (st[i] >= 'A' && st[i] <= 'Z')
+//            {
+//                st[i] = st[i] - 'A' + 'a';
+//            }
+//        }
+//
+//        i++;
+//    }
+//}
+//
+//int main(void)
+//{
+//    int n = 0;
+//    char st[100];
+//    printf("请输入字符串：");
+//    fgets(st, sizeof(st), stdin);
+//    printf("请输入转换方式（非0转大写，0转小写）：");
+//    scanf("%d", &n);
+//    tur(n, st);
+//    printf("转换结果：%s", st);
+//
+//    return 0;
+//}
+//#include <stdio.h>
+//void tur(int n,  char st[], char dest[])
+//{
+//    int i = 0;
+//
+//    while (st[i] != '\0')
+//    {
+//       
+//        if (n)  
+//        {
+//            if (st[i] >= 'a' && st[i] <= 'z')
+//            {
+//                st[i] = st[i] - 'a' + 'A';
+//            }
+//        }
+//        else    
+//        {
+//            if (st[i] >= 'A' && st[i] <= 'Z')
+//            {
+//                st[i] = st[i] - 'A' + 'a';
+//            }
+//        }
+//         dest[i] = st[i];  
+//        i++;
+//    }
+//
+//    dest[i] = '\0';  
+//}
+//int main(void)
+//{
+//    int n = 0;
+//    char st[100];
+//    char dest[100];
+//    printf("请输入字符串：");
+//    scanf("%99s", st);
+//    printf("请输入转换方式（非0转大写，0转小写）：");
+//    scanf("%d", &n);
+//    tur(n, st, dest);
+//    printf("转换结果：%s", dest);
+//    return 0;
+//}
+//#include<stdio.h>
+//void sort(int n,double* st)
+//{
+//    int i = 0;
+//    int j = 0;
+//    int min = 0;
+//    double temp = 0;
+//    for (i = 0;i < n - 1;i++)
+//    {
+//        min = i;
+//        for (j = i + 1;j < n;j++)
+//        {
+//            if (st[j] < st[min])
+//            {
+//                min = j;
+//            }
+//            if (min != i)
+//            {
+//                temp = st[i];
+//                st[i] = st[min];
+//                st[min] = temp;
+//
+//            }
+//
+//        }
+//
+//
+//    }
+//
+//}
+//int main(void)
+//{
+//    int n = 0;
+//    double st[100];
+//
+//    printf("请输入：");
+//    for (n = 0;n < 5;n++)
+//    {
+//        scanf("%lf", &st[n]);
+//    }
+//    sort(5, st);
+//    for (int i = 0; i < 5; i++)
+//    {
+//        printf("%lf ", st[i]);
+//    }
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//#define M 3
+//#define N 4
+//
+//void fine_min(int aa[][N], int pp[], int n)
+//{
+//    int i, j;
+//
+//    for (i = 0; i < n; i++) 
+//    {
+//        pp[i] = aa[i][0]; 
+//
+//        for (j = 1; j < N; j++) 
+//        {
+//            if (aa[i][j] < pp[i])
+//            {
+//                pp[i] = aa[i][j]; 
+//            }
+//        }
+//    }
+//}
+//
+//int main(void)
+//{
+//    int aa[M][N];
+//    int pp[M];
+//    int i, j;
+//
+//    printf("请输入3行4列整数：\n");
+//    for (i = 0; i < M; i++)
+//    {
+//        for (j = 0; j < N; j++)
+//        {
+//            scanf("%d", &aa[i][j]);
+//        }
+//    }
+//    fine_min(aa, pp, M);
+//    printf("每行的最小值为：\n");
+//    for (i = 0; i < M; i++)
+//    {
+//        printf("%d ", pp[i]);
+//    }
+//    return 0;
+//}
+#include <stdio.h>
+
+int cont_str(char staa[], char stbb[])
+{
+    int i, j;
+    int count = 0;
+    for (i = 0; stbb[i] != '\0'; i++)
+    {
+        for (j = 0; staa[j] != '\0'; j++)
+        {
+            if (stbb[i + j] != staa[j])
+                break;
+        }
+        if (staa[j] == '\0')
+            count++;
+    }
+    return count;
+}
+int main(void)
+{
+    char staa[4];  
+    char stbb[31]; 
+    int count;
+    scanf("%3s", staa);
+    scanf("%30s", stbb);
+    count = cont_str(staa, stbb);
+    printf("%d\n", count);
+    return 0;
+}
