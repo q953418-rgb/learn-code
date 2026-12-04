@@ -194,37 +194,54 @@
 //	printf("%d\n", maxdiff);
 //	return 0;
 //}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int n, len = 0;
+//    int left, right, i;
+//    int arr[10];
+//    if (scanf("%d", &n) != 1)
+//    {
+//        return 0;
+//    }
+//    while (n > 0)
+//    {
+//        arr[len] = n % 7;  
+//        len++;
+//        n /= 7;          
+//    left = 0;
+//    right = len - 1;
+//    while (left < right)
+//    {
+//        if (arr[left] != arr[right])
+//        {
+//            printf("No interest\n");
+//            return 0;
+//        }
+//        left++;
+//        right--;
+//    }
+//    for (i = len - 1; i >= 0; i--)
+//    {
+//        printf("%d", arr[i]);
+//    }
+//    printf("\n");
+//    return 0;
+//}
 #include <stdio.h>
 int main(void)
 {
-    int n, len = 0;
-    int left, right, i;
-    int arr[10];
-    if (scanf("%d", &n) != 1)
+    int m, n;
+    int i = 0;
+    int count = 0;
+    scanf("%d %d", &m, &n);
+    for (i = 0;i * i <= n;i++)
     {
+        if (i * i >= m && i * i <= n)
+        {
+            count++;
+        }
+    }
+    printf("%d", count);
         return 0;
     }
-    while (n > 0)
-    {
-        arr[len] = n % 7;  
-        len++;
-        n /= 7;          
-    left = 0;
-    right = len - 1;
-    while (left < right)
-    {
-        if (arr[left] != arr[right])
-        {
-            printf("No interest\n");
-            return 0;
-        }
-        left++;
-        right--;
-    }
-    for (i = len - 1; i >= 0; i--)
-    {
-        printf("%d", arr[i]);
-    }
-    printf("\n");
-    return 0;
-}
