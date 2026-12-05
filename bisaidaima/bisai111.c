@@ -377,41 +377,255 @@
 //    printf("%lld\n", c);
 //    return 0;
 //}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int n, k, i, j, x;
+//    int a[1000];
+//    int scale[1000];
+//    int count = 0;
+//    long long joined;
+//    scanf("%d", &n);
+//    for (i = 0; i < n; i++)
+//    {
+//        scanf("%d", &a[i]);
+//        /* 预先算好 a[i] 放在后面时，需要乘多少 */
+//        x = a[i];
+//        scale[i] = 1;
+//        while (x > 0)
+//        {
+//            scale[i] *= 10;
+//            x /= 10;
+//        }
+//    }
+//    scanf("%d", &k);
+//    for (i = 0; i < n; i++)
+//    {
+//        for (j = 0; j < n; j++)
+//        {
+//            if (i == j)
+//                continue;  /* 同一个数只能选一次 */
+//
+//            joined = (long long)a[i] * scale[j] + a[j];
+//
+//            if (joined % k == 0)
+//                count++;
+//        }
+//    }
+//    printf("%d\n", count);
+//    return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d", &n);
+//	printf("%d", n + 1);
+//	return 0;
+//}
+//#include<stdio.h>
+//#include<math.h>
+//int main()
+//{
+//	int a,b,x,y= 0;
+//	scanf("%d%d%d%d", &a,&b,&x,&y);
+//	printf("%d", abs(x - a) +abs( b - y));
+//	return 0;
+//}
+//#include<stdio.h>
+//#include<math.h>
+//int main()
+//{
+//	int a, b, x, y = 0;
+//	scanf("%d%d%d%d", &a, &b, &x, &y);
+//	if (y > x)
+//	{
+//		if (abs(x - a) + abs(b - y) < (b - a))
+//		{
+//			printf("%d", abs(x - a) + abs(b - y));
+//		}
+//		else
+//		{
+//			printf("%d", abs(b - a));
+//		}
+//	}
+//	else
+//	{
+//		if (abs(x - a) + abs(b - y) < (b - a))
+//		{
+//			printf("%d", abs(y- a) + abs(b - x));
+//		}
+//		else
+//		{
+//			printf("%d", abs(b - a));
+//		}
+//	}
+//	return 0;
+//}
+//#include <stdio.h>
+//#include <stdlib.h> 
+//int main(void)
+//{
+//    int a, b, x, y;
+//    int shortest, via_xy, via_yx;
+//    if (scanf("%d %d %d %d", &a, &b, &x, &y) != 4)
+//        return 0;
+//    shortest = abs(a - b);
+//    via_xy = abs(a - x) + abs(y - b);
+//    via_yx = abs(a - y) + abs(x - b);
+//
+//    if (via_xy < shortest)
+//        shortest = via_xy;
+//
+//    if (via_yx < shortest)
+//        shortest = via_yx;
+//
+//    printf("%d\n", shortest);
+//    return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int you = 0;
+//    int n = 0;
+//    int i = 0;
+//    int arr[1000] = { 0 };
+//    scanf("%d%d", &you,&n);
+//    for (i = 0;i < n;i++)
+//    {
+//        scanf("%d", &arr[i]);
+//   }
+//    for (i = 0;i < n;i++)
+//    {
+//        if (you == arr[i])
+//        {
+//            printf("Yes");
+//            break;
+//        }
+//    }
+//    if (i == n)
+//    {
+//        printf("No");
+//    }
+// return 0;
+//}
+//#include <stdio.h>
+//int main(void)
+//{
+//    int a, b ,c = 0;
+//    scanf("%d%d%d", &a, &b, &c);
+//        if ((b - a) == (c - b))
+//        {
+//            printf("%d", c + c - b);
+//        }
+//        else
+//            if ((b - a) > (c - b))
+//            {
+//                printf("%d", a + (b - a) / 2);
+//            }
+//            else
+//            {
+//                printf("%d", b+ (c - b) / 2);
+//            }
+//    return 0;
+//}
+//#include <stdio.h>
+//
+//int main(void)
+//{
+//    int n, i;
+//    int answer = 1;
+//
+//    if (scanf("%d", &n) != 1)
+//        return 0;
+//
+//    for (i = 2; i <= n / i; i++)
+//    {
+//        if (n % i == 0)
+//        {
+//            answer *= i;  /* 这个质因数只乘一次 */
+//
+//            while (n % i == 0)
+//                n /= i;   /* 把这个质因数全部除掉 */
+//        }
+//    }
+//    if (n > 1)
+//        answer *= n;      /* 剩下的 n 本身是一个质数 */
+//
+//    printf("%d\n", answer);
+//    return 0;
+//}
+//#include <stdio.h>
+//#include <math.h>
+//int main(void)
+//{
+//    int n, i;
+//    int p = 0;
+//    int sum = 0;
+//    if (scanf("%d", &n) != 1)
+//        return 0;
+//    for (i = pow(10, n - 1);i < pow(10,n);i++)
+//    {
+//        int x = i;
+//        sum = 0;
+//        while (x != 0)
+//        {
+//            int tmp = 0;
+//            tmp = x%10;
+//            if (tmp == 5)
+//            {
+//                sum++;
+//            }
+//             x /= 10;
+//        }
+//        if (sum % 2 == 0)
+//        {
+//            p++;
+//        }
+//    }
+//    printf("%d", p%11111);
+//    return 0;
+//}
 #include <stdio.h>
+void fun(int m, int n, int* gcd, int* lcm)
+{
+    int a, b, t;
+
+    a = m;
+    b = n;
+    if (a < 0)
+        a = -a;
+    if (b < 0)
+        b = -b;
+    while (b != 0)
+    {
+        t = a % b;
+        a = b;
+        b = t;
+    }
+
+    *gcd = a;
+    if (a == 0)
+        *lcm = 0;
+    else
+    {
+        *lcm = (m / a) * n;
+        if (*lcm < 0)
+            *lcm = -*lcm;
+    }
+}
+
 int main(void)
 {
-    int n, k, i, j, x;
-    int a[1000];
-    int scale[1000];
-    int count = 0;
-    long long joined;
-    scanf("%d", &n);
-    for (i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
-        /* 预先算好 a[i] 放在后面时，需要乘多少 */
-        x = a[i];
-        scale[i] = 1;
-        while (x > 0)
-        {
-            scale[i] *= 10;
-            x /= 10;
-        }
-    }
-    scanf("%d", &k);
-    for (i = 0; i < n; i++)
-    {
-        for (j = 0; j < n; j++)
-        {
-            if (i == j)
-                continue;  /* 同一个数只能选一次 */
+    int m, n, gcd, lcm;
 
-            joined = (long long)a[i] * scale[j] + a[j];
+    printf("Input m,n: ");
+    if (scanf("%d%d", &m, &n) != 2)
+        return 1;
 
-            if (joined % k == 0)
-                count++;
-        }
-    }
-    printf("%d\n", count);
+    fun(m, n, &gcd, &lcm);
+
+    printf("gcd=%d,lcm=%d\n", gcd, lcm);
+
     return 0;
 }
