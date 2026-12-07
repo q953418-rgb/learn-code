@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="erchahsu---dui.vcxproj" />
+  <Project Path="erchahsu---dui.vcxproj" Id="e2cc1e88-5d84-4bed-82f6-35f1dbd6b57d" />
 </Solution>
