@@ -3,7 +3,9 @@
 #include<stdlib.h>
 #include<assert.h>
 #include<stdbool.h>
-typedef int QDataType;
+//typedef int QDataType;
+//前置声明
+typedef  struct BinaryTreeNode* QDataType;
 //队列结点的结构
 typedef struct QueueNode
 {
@@ -32,7 +34,6 @@ void QueuePop(Queue* pq);
 bool QueueEmpty(Queue* pq);
 //队列有效元素个数
 int QueueSize(Queue* pq);
-
 //取队头数据
 QDataType QueueFront(Queue* pq);
 //取队尾数据

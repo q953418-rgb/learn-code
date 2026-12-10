@@ -59,3 +59,28 @@ int QueueSize(Queue* pq)
 	}
 	return size;
 }
+//取队头数据
+QDataType QueueFront(Queue* pq)
+{
+	assert(!QueueEmpty(pq));
+	return pq->phead->data;
+}
+//取队尾数据
+QDataType QueueBack(Queue* pq)
+{
+	assert(!QueueEmpty(pq));
+	return pq->ptail->data;
+}
+//销毁队列
+void QueueDestroy(Queue* pq)
+{
+	assert(pq);
+	QueueNode* pcur = pq->phead;
+	while (pcur)
+	{
+		QueueNode* next = pcur->next;
+		free(pcur);
+		pcur = next;
+	}
+	pq->phead = pq->ptail = NULL;
+}

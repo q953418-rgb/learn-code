@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include "Tree.h"
+#include"queue.h"
 void preOrder(BTNode *root)
 {
 	if (root == NULL)
@@ -141,4 +142,26 @@ void BinaryTreeDestory(BTNode** proot)
 	BinaryTreeDestory(&((*proot)->right));
 	free(*proot);
 	*proot = NULL;
+}
+void leverOrder(BTNode* root)
+{
+	Queue q;
+	QueueInit(&q);
+	QueuePush(&q, root);
+	while (!QueueEmpty(&q))
+	{
+		//取队头，出队头
+		BTNode* top = QueueFront(&q);
+		QueuePop(&q);
+		printf("%c ", top->data);
+		if (top->left)
+		{
+			QueuePush(&q, top->left);
+		}
+		if (top->right)
+		{
+			QueuePush(&q, top->right);
+		}
+	}
+	QueueDestroy(&q);
 }

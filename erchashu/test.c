@@ -1,6 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"Tree.h"
-
+#include"queue.h"
 BTNode*  buyNode(char x)
 {
 	BTNode* node = (BTNode*)malloc(sizeof(BTNode));

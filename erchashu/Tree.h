@@ -2,6 +2,8 @@
 #include<stdio.h>
 #include<stdlib.h>
 typedef char BTDataType;
+typedef char BTDataType;
+
 typedef struct BinaryTreeNode
 {
 	BTDataType data;
