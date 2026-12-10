@@ -33,6 +33,32 @@ void test01()
 	inOrder(root);
 	printf("\n");
 	postOrder(root);
+	printf("\n");
+	//printf("size:%d\n", BinaryTreeSize(root));
+	//printf("size:%d\n", BinaryTreeSize(root));
+	//printf("size:%d\n", BinaryTreeSize(root));
+	//printf("size:%d\n", BinaryTreeSize(root,&size));
+	//printf("size:%d\n", BinaryTreeSize(root, &size));
+	//printf("size:%d\n", BinaryTreeSize(root, &size));
+	//printf("size:%d\n", BinaryTreeSize(root));
+	//printf("size:%d\n", BinaryTreeSize(root));
+	printf("size:%d\n", BinaryTreeSize(root));
+	printf("Leaf size:%d\n", BinaryTreeLeafSize(root));
+	printf("K size:%d\n", BinaryTreeLevelkSize(root, 3));
+	printf("depth:%d\n", BinaryTreeDepth(root));
+	if (BinaryTreeFind(root, 'G'))
+	{
+		printf("找到了%p\n", BinaryTreeFind(root, 'G'));
+	}
+	else
+	{
+		printf("未找到\n");
+	}
+	printf("层序遍历：");
+	leverOrder(root);
+	BinaryTreeDestory(&root);
+
+
 }
 
 int main()

@@ -40,3 +40,105 @@ void postOrder(BTNode* root)
 	postOrder(root->right);
 	printf("%c ", root->data);
 }
+//int size = 0;
+//int BinaryTreeSize(BTNode* root)
+//{
+//	if (root == NULL)
+//	{
+//		return 0;
+//	}
+//	size++;
+//	BinaryTreeSize(root->left);
+//	BinaryTreeSize(root->right);
+//	return size;
+//}
+//int BinaryTreeSize(BTNode* root, int* psize)
+//{
+//	if (root == NULL)
+//	{
+//		return 0;
+//	}
+//	(*psize)++;
+//	BinaryTreeSize(root->left,psize);
+//	BinaryTreeSize(root->right,psize);
+//	return *psize;
+//}
+int BinaryTreeSize(BTNode* root)
+{
+	if (root == NULL)
+	{
+		return 0;
+	}
+	return 1 + BinaryTreeSize(root->left) +
+		BinaryTreeSize(root->right);
+}
+int BinaryTreeLeafSize(BTNode* root)
+{
+	if (root == NULL)
+	{
+		return 0;
+	}
+	if (root->left == NULL && root->right == NULL)
+	{
+		return 1;
+	}
+	return BinaryTreeLeafSize(root->left ) +
+		BinaryTreeLeafSize(root->right );
+}
+int BinaryTreeLevelkSize(BTNode* root,int k)
+{
+	if (root == NULL)
+	{
+		return 0;
+	}
+	if (k == 1)
+	{
+		return 1;
+	}
+	return  BinaryTreeLevelkSize( root->left , k-1)+
+		BinaryTreeLevelkSize(root->right, k-1);
+}
+int BinaryTreeDepth(BTNode* root)
+{
+	if (root == NULL)
+	{
+		return 0;
+	}
+	int leftDep = BinaryTreeDepth(root->left);
+	int rightDep=BinaryTreeDepth(root->right);
+	return 1 + (leftDep > rightDep ? leftDep : rightDep);
+}
+BTNode* BinaryTreeFind(BTNode* root, BTDataType x)
+{
+	if (root == NULL)
+	{
+		return 0;
+	}
+	if (root->data == x)
+	{
+		return root;
+	}
+	
+	BTNode* leftFind = BinaryTreeFind(root->left, x);
+	if (leftFind)
+	{
+		return leftFind;
+	}
+	BTNode* rightFind = BinaryTreeFind(root->right, x);
+	if (rightFind)
+	{
+		return rightFind ;
+	}
+	return NULL;
+}
+void BinaryTreeDestory(BTNode** proot)
+{
+	if (*proot == NULL)
+	{
+		return;
+	}
+	BinaryTreeDestory( &((*proot)->left));
+	BinaryTreeDestory(&((*proot)->right));
+	free(*proot);
+	*proot = NULL;
+}
