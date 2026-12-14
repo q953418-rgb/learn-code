@@ -139,9 +139,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\erchahsu---dui\heap.h" />
     <ClInclude Include="sort.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\erchahsu---dui\heap.c" />
     <ClCompile Include="sort.c" />
     <ClCompile Include="test.c" />
   </ItemGroup>

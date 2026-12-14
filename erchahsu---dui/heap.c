@@ -92,10 +92,10 @@ void AdjustDown(HPDataType* arr, int parent, int n)
 			parent = child;
 			child = parent * 2 + 1;
 		}
-		else {
+		else
+		{
 			break;
 		}
-
 	}
 }
 void HPPop(HP* php)

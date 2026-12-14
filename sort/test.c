@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"sort.h"
+#include"heap.h"
 void arrprint(int* arr, int n)
 {
 	for (int i = 0;i < n;i++)
@@ -16,7 +17,9 @@ void test01()
 	arrprint(a, n);
 	//InsertSort(a, n);
 	//ShellSort(a, n);
-	SelectSort(a, n);
+	//SelectSort(a, n);
+	//HeapSort(a, n);
+	BubbleSort(a, n);
 	 //SelectSortsingle(a, n);
 	//QuickSort(a, 0, n - 1);
 	//QuicSortNoR(a, 0, n - 1);
@@ -62,9 +65,9 @@ void TestOP()
     SelectSort(a3, N);
 	int end3 = clock();
 
-	//int begin4 = clock();
-	//HeapSort(a4, N);
-	//int end4 = clock();
+	int begin4 = clock();
+	HeapSort(a4, N);
+	int end4 = clock();
 
 	//int begin5 = clock();
 	//QuickSort(a5, 0, N - 1);
@@ -74,27 +77,27 @@ void TestOP()
 	//MergeSort(a6, N);
 	//int end6 = clock();
 
-	//int begin7 = clock();
-	//BubbleSort(a7, N);
-	//int end7 = clock();
+	int begin7 = clock();
+	BubbleSort(a7, N);
+	int end7 = clock();
 	int begin8 = clock();
 	SelectSortsingle(a8,N);
 	int end8 = clock();
 	printf("InsertSort:%d\n", end1 - begin1);
 	printf("ShellSort:%d\n", end2 - begin2);
 	printf("SelectSort:%d\n", end3 - begin3);
-	//printf("HeapSort:%d\n", end4 - begin4);
+	printf("HeapSort:%d\n", end4 - begin4);
 	//printf("QuickSort:%d\n", end5 - begin5);
 	////printf("MergeSort:%d\n", end6 - begin6);
-	//printf("BubbleSort:%d\n", end7 - begin7);
+	printf("BubbleSort:%d\n", end7 - begin7);
 	printf("Selectsortsingle:%d\n", end8 - begin8);
 	free(a1);
 	free(a2);
 	free(a3);
-	//free(a4);
+	free(a4);
 	//free(a5);
 	//free(a6);
-	//free(a7);
+	free(a7);
 	free(a8);
 }
 int main()

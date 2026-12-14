@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"sort.h"
+#include"heap.h"
 void InsertSort(int* arr, int n)
 {
 	for (int i = 0;i < n - 1;i++)
@@ -47,12 +48,6 @@ void ShellSort(int* arr, int n)
 		}
 	}
  }
-void Swap(int *x,int *y)
-{
-	int t = *x;
-	*x = *y;
-	*y = t;
-}
 void SelectSortsingle(int* arr, int n)
 {
 	int begin = 0;
@@ -90,9 +85,56 @@ void SelectSort(int* arr, int n)
 				mini = i;
 			}
 		}
+		if (maxi == begin)
+		{
+			maxi = mini;
+		}
 		Swap(&arr[mini], &arr[begin]);
 		Swap(&arr[maxi], &arr[end]);
 		begin++;
 		end--;
+	}
+}
+//堆排序 n*logn
+void HeapSort(int* arr, int n)
+{
+	//建堆——向下调整算法建堆 o(n)
+	for (int i = (n - 1 - 1) / 2; i >= 0; i--)
+	{
+		AdjustDown(arr, i, n);
+	}
+
+	////建堆——向上调整算法建堆n*logn
+	//for (int i = 0; i < n; i++)
+	//{
+	//	AdjustUp(arr, i);
+	//}
+
+	//堆排序n*logn
+	int end = n - 1;
+	while (end > 0)
+	{
+		Swap(&arr[0], &arr[end]);
+		AdjustDown(arr, 0, end);
+		end--;
+	}
+}
+void BubbleSort(int* arr, int n)
+{
+	for (int i=0;i<n-1;i++)
+	{
+		int flag = 0;
+		for (int j = 0;j < n - 1 - i;j++)
+		{
+			if (arr[j] > arr[j + 1])
+			{
+				Swap(&arr[j], &arr[j + 1]);
+				flag = 1;
+			}
+		}
+		if (flag = 0)
+		{
+			break;
+		}
 	}
 }
