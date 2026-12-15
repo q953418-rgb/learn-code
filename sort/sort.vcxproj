@@ -141,10 +141,12 @@
   <ItemGroup>
     <ClInclude Include="..\erchahsu---dui\heap.h" />
     <ClInclude Include="sort.h" />
+    <ClInclude Include="stack.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\erchahsu---dui\heap.c" />
     <ClCompile Include="sort.c" />
+    <ClCompile Include="stack.c" />
     <ClCompile Include="test.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

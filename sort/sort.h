@@ -12,3 +12,5 @@ void QuicSortNoR(int* arr, int left, int right);
 void SelectSort(int* arr, int n);
 void SelectSortsingle(int* arr, int n);
 void HeapSort(int* arr, int n);
+void MergeSort(int* arr, int n);
+void CountSort(int* arr, int n);

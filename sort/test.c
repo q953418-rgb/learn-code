@@ -21,8 +21,9 @@ void test01()
 	//HeapSort(a, n);
 	//BubbleSort(a, n);
 	 //SelectSortsingle(a, n);
-	QuickSort(a, 0, n - 1);
+	//QuickSort(a, 0, n - 1);
 	//QuicSortNoR(a, 0, n - 1);
+	MergeSort(a, n);
 	printf("排序之后：");
 	arrprint(a, n);
 
@@ -42,6 +43,7 @@ void TestOP()
 	int* a6 = (int*)malloc(sizeof(int) * N);
 	int* a7 = (int*)malloc(sizeof(int) * N);
 	int* a8= (int*)malloc(sizeof(int) * N);
+	int* a9 = (int*)malloc(sizeof(int) * N);
 	for (int i = 0; i < N; ++i)
 	{
 		a1[i] = rand();
@@ -52,6 +54,7 @@ void TestOP()
 		a6[i] = a1[i];
 		a7[i] = a1[i];
 		a8[i] = a1[i];
+		a9[i] = a1[i];
 	}
 	int begin1 = clock();
 	InsertSort(a1, N);
@@ -73,32 +76,39 @@ void TestOP()
 	QuickSort(a5, 0, N - 1);
 	int end5 = clock();
 
-	//int begin6 = clock();
-	//MergeSort(a6, N);
-	//int end6 = clock();
+	int begin6 = clock();
+	MergeSort(a6, N);
+	int end6 = clock();
 
 	int begin7 = clock();
 	BubbleSort(a7, N);
 	int end7 = clock();
+
 	int begin8 = clock();
 	SelectSortsingle(a8,N);
 	int end8 = clock();
+
+	int begin9 = clock();
+	QuicSortNoR(a9,0, N-1);
+	int end9 = clock();
 	printf("InsertSort:%d\n", end1 - begin1);
 	printf("ShellSort:%d\n", end2 - begin2);
 	printf("SelectSort:%d\n", end3 - begin3);
 	printf("HeapSort:%d\n", end4 - begin4);
 	printf("QuickSort:%d\n", end5 - begin5);
-	////printf("MergeSort:%d\n", end6 - begin6);
+	printf("MergeSort:%d\n", end6 - begin6);
 	printf("BubbleSort:%d\n", end7 - begin7);
 	printf("Selectsortsingle:%d\n", end8 - begin8);
+	printf("QuickSortNoR:%d\n", end9 - begin9);
 	free(a1);
 	free(a2);
 	free(a3);
 	free(a4);
 	free(a5);
-	//free(a6);
+	free(a6);
 	free(a7);
 	free(a8);
+	free(a9);
 }
 int main()
 {

@@ -1,6 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include"sort.h"
 #include"heap.h"
+#include"stack.h"
 void InsertSort(int* arr, int n)
 {
 	for (int i = 0;i < n - 1;i++)
@@ -190,4 +191,91 @@ void QuickSort(int* arr, int left, int right)
 	QuickSort(arr, left, keyi - 1);
 	QuickSort(arr, keyi+1, right);
 }
+void QuicSortNoR(int* arr, int left, int right)
+{
+	ST st;
+	stackinit(&st);
+	stackpush(&st, left);
+	stackpush(&st, right);
+	while (!stm(&st))
+	{
+		//取栈顶两次
+		int end = StackTop(&st);
+		stackpop(&st);
+		int begin= StackTop(&st);
+		stackpop(&st);
+		//找基准值
+		int keyi = begin;
+		int prev = begin;
+		int cur = prev + 1;
+		while (cur <= end)
+		{
+			if (arr[cur] < arr[keyi] && ++prev != cur)
+			{
+				Swap(&arr[cur], &arr[prev]);
+			}
+			cur++;
+		}
+		Swap(&arr[keyi], &arr[prev]);
+		keyi = prev;
+
+            if (keyi + 1 < end)
+			{
+				stackpush(&st, keyi+1);
+				stackpush(&st, end);
+			}
+			if (begin< keyi-1)
+			{
+				stackpush(&st, begin);
+				stackpush(&st, keyi-1);
+			}
+	}
+	stackdestroy(&st);
+}
+void mergesort1(int*arr,int left,int right,int*tmp)
+{
+	if (right <= left)
+	{
+		return;
+	}
+	int mid = (left + right) / 2;
+	mergesort1(arr, left, mid, tmp);
+	mergesort1(arr, mid+1, right, tmp);
+	int begin1 = left, end1 = mid;
+	int begin2 = mid + 1, end2 = right;
+	int index = begin1;
+	while (begin1 <= end1 && begin2 <= end2)
+	{
+		if (arr[begin1] < arr[begin2])
+		{
+			tmp[index++] = arr[begin1++];
+		}
+		else
+		{
+			tmp[index++] = arr[begin2++];
+		}
+}
+	while (begin1 <= end1)
+	{
+		tmp[index++] = arr[begin1++];
+	}
+	while (begin2<= end2)
+	{
+		tmp[index++] = arr[begin2++];
+	}
+	for (int i = left;i <= right;i++)
+	{
+		arr[i] = tmp[i];
+	}
+
+
+}
+void MergeSort(int* arr, int n)
+{
+	int* tmp = (int*)malloc(sizeof(int) * n);
+    mergesort1(arr, 0,n-1, tmp);
+	free(tmp);
+	tmp = NULL;
+}
+
 

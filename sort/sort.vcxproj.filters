@@ -21,6 +21,9 @@
     <ClInclude Include="..\erchahsu---dui\heap.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="stack.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="test.c">
@@ -30,6 +33,9 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="..\erchahsu---dui\heap.c">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="stack.c">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
