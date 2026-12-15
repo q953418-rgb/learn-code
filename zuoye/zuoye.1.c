@@ -1511,23 +1511,30 @@
 //}
 #include <stdio.h>
 
-char* copy_string(char* from, char* to) {
-    int i = 0;
-    for (; *from != '\0'; from++, i++) {
-        *(to + i) = *from;
+int count(char* name_str) {
+    int len = 0;
+    while (*name_str != '\0') {
+        len++;
+        name_str++;
     }
-    *(to + i) = '\0';
-    return to;
+    return len;
+}
+
+char* hobby(char* hobby_str) {
+    return hobby_str;
 }
 
 int main(void) {
-    char* a = "I am a teacher.";
-    char b[] = "You are a student.";
-    char* p = b;
+    char* info[4] = { "zhangsan", "hunan", "changsha", "study" };
+    int i;
 
-    printf("a=%s\nb=%s\n", a, b);
-    printf("copy string a to string b:\n");
-    printf("%s\n", copy_string(a, p));
+    for (i = 0; i < 4; i++) {
+        puts(info[i]);
+    }
+
+    printf("Name length: %d\n", count(info[0]));
+    printf("Hobby: %s\n", hobby(info[3]));
+    printf("Hometown index 1 char: %c\n", info[1][1]);
 
     return 0;
 }
