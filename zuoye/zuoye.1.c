@@ -1511,30 +1511,87 @@
 //}
 #include <stdio.h>
 
-int count(char* name_str) {
-    int len = 0;
-    while (*name_str != '\0') {
-        len++;
-        name_str++;
+#define STUDENTS 4
+#define COURSES 5
+
+void calc_aver(int* psc, int* pa) {
+    int i, j;
+    for (i = 0; i < STUDENTS; i++) {
+        int sum = 0;
+        for (j = 0; j < COURSES; j++) {
+            sum += *(psc + i * COURSES + j);
+        }
+        pa[i] = sum / COURSES;
     }
-    return len;
 }
 
-char* hobby(char* hobby_str) {
-    return hobby_str;
+void av1(char (*pco)[10], int* psc) {
+    int i, sum = 0;
+    for (i = 0; i < STUDENTS; i++) {
+        sum += *(psc + i * COURSES + 0);
+    }
+    printf("Course: %s, Average: %.2f\n", pco[0], (double)sum / STUDENTS);
+}
+
+void fal2(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
+    int i, j;
+    (void)cou;
+    printf("\nStudents failing more than 2 courses:\n");
+    for (i = 0; i < STUDENTS; i++) {
+        int fail_cnt = 0;
+        for (j = 0; j < COURSES; j++) {
+            if (*(pscore + i * COURSES + j) < 60) {
+                fail_cnt++;
+            }
+        }
+        if (fail_cnt > 2) {
+            printf("ID: %d | Scores:", num[i]);
+            for (j = 0; j < COURSES; j++) {
+                printf(" %d", *(pscore + i * COURSES + j));
+            }
+            printf(" | Avg: %d\n", aver[i]);
+        }
+    }
+}
+
+void good(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
+    int i, j;
+    (void)cou;
+    printf("\nExcellent students (avg >= 90 or all scores >= 85):\n");
+    for (i = 0; i < STUDENTS; i++) {
+        int all_ge_85 = 1;
+        for (j = 0; j < COURSES; j++) {
+            if (*(pscore + i * COURSES + j) < 85) {
+                all_ge_85 = 0;
+            }
+        }
+        if (aver[i] >= 90 || all_ge_85) {
+            printf("ID: %d | Scores:", num[i]);
+            for (j = 0; j < COURSES; j++) {
+                printf(" %d", *(pscore + i * COURSES + j));
+            }
+            printf(" | Avg: %d\n", aver[i]);
+        }
+    }
 }
 
 int main(void) {
-    char* info[4] = { "zhangsan", "hunan", "changsha", "study" };
-    int i;
+    char course[COURSES][10] = { "Math", "CProg", "English", "Physics", "History" };
+    int num[STUDENTS] = { 1001, 1002, 1003, 1004 };
+    int score[STUDENTS][COURSES] = {
+        { 92, 95, 90, 91, 94 },
+        { 50, 55, 58, 45, 80 },
+        { 86, 88, 87, 89, 85 },
+        { 75, 80, 70, 68, 72 }
+    };
+    int aver[STUDENTS];
+    int* pscore = &score[0][0];
+    char (*pcourse)[10] = course;
 
-    for (i = 0; i < 4; i++) {
-        puts(info[i]);
-    }
-
-    printf("Name length: %d\n", count(info[0]));
-    printf("Hobby: %s\n", hobby(info[3]));
-    printf("Hometown index 1 char: %c\n", info[1][1]);
+    calc_aver(pscore, aver);
+    av1(pcourse, pscore);
+    fal2(course, num, pscore, aver);
+    good(course, num, pscore, aver);
 
     return 0;
 }
