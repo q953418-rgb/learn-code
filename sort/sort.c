@@ -172,9 +172,9 @@ int _QuickSort1(int* arr, int left,int right)
 	{
 		if (arr[cur] < arr[keyi] && ++prev != cur)
 		{
-			Swap(&arr[prev], &arr[cur]);
-			cur++;
+			Swap(&arr[prev], &arr[cur]);	
 		}
+		cur++;
 	}
 	Swap(&arr[prev], &arr[keyi]);
 	return prev;

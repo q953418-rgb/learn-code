@@ -19,9 +19,9 @@ void test01()
 	//ShellSort(a, n);
 	//SelectSort(a, n);
 	//HeapSort(a, n);
-	BubbleSort(a, n);
+	//BubbleSort(a, n);
 	 //SelectSortsingle(a, n);
-	//QuickSort(a, 0, n - 1);
+	QuickSort(a, 0, n - 1);
 	//QuicSortNoR(a, 0, n - 1);
 	printf("排序之后：");
 	arrprint(a, n);
