@@ -69,9 +69,9 @@ void TestOP()
 	HeapSort(a4, N);
 	int end4 = clock();
 
-	//int begin5 = clock();
-	//QuickSort(a5, 0, N - 1);
-	//int end5 = clock();
+	int begin5 = clock();
+	QuickSort(a5, 0, N - 1);
+	int end5 = clock();
 
 	//int begin6 = clock();
 	//MergeSort(a6, N);
@@ -87,7 +87,7 @@ void TestOP()
 	printf("ShellSort:%d\n", end2 - begin2);
 	printf("SelectSort:%d\n", end3 - begin3);
 	printf("HeapSort:%d\n", end4 - begin4);
-	//printf("QuickSort:%d\n", end5 - begin5);
+	printf("QuickSort:%d\n", end5 - begin5);
 	////printf("MergeSort:%d\n", end6 - begin6);
 	printf("BubbleSort:%d\n", end7 - begin7);
 	printf("Selectsortsingle:%d\n", end8 - begin8);
@@ -95,7 +95,7 @@ void TestOP()
 	free(a2);
 	free(a3);
 	free(a4);
-	//free(a5);
+	free(a5);
 	//free(a6);
 	free(a7);
 	free(a8);

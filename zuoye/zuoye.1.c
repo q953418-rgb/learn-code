@@ -1480,32 +1480,54 @@
 //    printf("%d\n", count);
 //    return 0;
 //}
+//#include <stdio.h>
+//
+//int main()
+//{
+//    float f[4][4] = {
+//        {1, 2, 3, 4},
+//        {5, 6, 7, 8},
+//        {9, 10, 11, 12},
+//        {13, 14, 15, 16}
+//    };
+//
+//    int i, j;
+//
+//    scanf("%d%d", &i, &j);
+//
+//    if (i < 0 || i >= 4 || j < 0 || j >= 4)
+//        return 1;
+//    printf("%p\n", (void*)&f[0][0]);
+//    printf("%p\n", (void*)f[0]);
+//    printf("%p\n", (void*)*f);
+//    printf("%f\n", f[i][j]);
+//    printf("%f\n", *(f[i] + j));
+//    printf("%f\n", *(*(f + i) + j));
+//    printf("%p\n", (void*)&f[i][j]);
+//    printf("%p\n", (void*)(f[i] + j));
+//    printf("%p\n", (void*)(*(f + i) + j));
+//
+//    return 0;
+//}
 #include <stdio.h>
 
-int main()
-{
-    float f[4][4] = {
-        {1, 2, 3, 4},
-        {5, 6, 7, 8},
-        {9, 10, 11, 12},
-        {13, 14, 15, 16}
-    };
+char* copy_string(char* from, char* to) {
+    int i = 0;
+    for (; *from != '\0'; from++, i++) {
+        *(to + i) = *from;
+    }
+    *(to + i) = '\0';
+    return to;
+}
 
-    int i, j;
+int main(void) {
+    char* a = "I am a teacher.";
+    char b[] = "You are a student.";
+    char* p = b;
 
-    scanf("%d%d", &i, &j);
-
-    if (i < 0 || i >= 4 || j < 0 || j >= 4)
-        return 1;
-    printf("%p\n", (void*)&f[0][0]);
-    printf("%p\n", (void*)f[0]);
-    printf("%p\n", (void*)*f);
-    printf("%f\n", f[i][j]);
-    printf("%f\n", *(f[i] + j));
-    printf("%f\n", *(*(f + i) + j));
-    printf("%p\n", (void*)&f[i][j]);
-    printf("%p\n", (void*)(f[i] + j));
-    printf("%p\n", (void*)(*(f + i) + j));
+    printf("a=%s\nb=%s\n", a, b);
+    printf("copy string a to string b:\n");
+    printf("%s\n", copy_string(a, p));
 
     return 0;
 }

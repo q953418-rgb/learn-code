@@ -138,3 +138,56 @@ void BubbleSort(int* arr, int n)
 		}
 	}
 }
+int _QuickSort(int* arr, int left, int right)
+{
+	int keyi = left;
+	++left;
+	while (left<=right)
+	{
+		while (left <= right && arr[right] > arr[keyi])
+		{
+			right--;
+		}
+		while (left <= right && arr[left] < arr[keyi])
+		{
+			left++;
+		}
+		if (left <= right)
+		{
+			Swap(&arr[right], &arr[left]);
+			right--;
+			left++;
+		}
+	}
+	Swap(&arr[right], &arr[keyi]);
+	return right;
+}
+
+int _QuickSort1(int* arr, int left,int right)
+{
+	int keyi = left;
+	int prev = left;
+	int cur = prev + 1;
+	while (cur <= right)
+	{
+		if (arr[cur] < arr[keyi] && ++prev != cur)
+		{
+			Swap(&arr[prev], &arr[cur]);
+			cur++;
+		}
+	}
+	Swap(&arr[prev], &arr[keyi]);
+	return prev;
+}
+void QuickSort(int* arr, int left, int right)
+{
+	if (left >= right)
+	{
+		return;
+	}
+	//int keyi = _QuickSort(arr, left, right);
+	int keyi = _QuickSort1(arr, left, right);
+	QuickSort(arr, left, keyi - 1);
+	QuickSort(arr, keyi+1, right);
+}
+
