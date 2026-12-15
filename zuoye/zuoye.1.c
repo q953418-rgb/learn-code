@@ -1514,6 +1514,7 @@
 #define STUDENTS 4
 #define COURSES 5
 
+// 1. 求每位同学平均分，保存在 aver[4]
 void calc_aver(int* psc, int* pa) {
     int i, j;
     for (i = 0; i < STUDENTS; i++) {
@@ -1521,10 +1522,11 @@ void calc_aver(int* psc, int* pa) {
         for (j = 0; j < COURSES; j++) {
             sum += *(psc + i * COURSES + j);
         }
-        pa[i] = sum / COURSES;
+        pa[i] = sum / COURSES; // 若需小数可改 aver 为 float/double
     }
 }
 
+// 2. 求第一门课程平均分，并输出课程名称和分数
 void av1(char (*pco)[10], int* psc) {
     int i, sum = 0;
     for (i = 0; i < STUDENTS; i++) {
@@ -1533,6 +1535,7 @@ void av1(char (*pco)[10], int* psc) {
     printf("Course: %s, Average: %.2f\n", pco[0], (double)sum / STUDENTS);
 }
 
+// 3. 找出有两门以上（> 2 门）课程不及格（< 60）的学生，输出学号、全部成绩及平均分
 void fal2(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
     int i, j;
     (void)cou;
@@ -1554,6 +1557,7 @@ void fal2(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
     }
 }
 
+// 4. 找出平均成绩 >= 90 或全部课程成绩 >= 85 的学生并输出
 void good(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
     int i, j;
     (void)cou;
