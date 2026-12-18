@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="shuangxiang_lianbiao.vcxproj" />
+  <Project Path="D:/code/shuangxiang_lianbiao/shuangxiang_lianbiao.vcxproj" Id="9a68edae-41e6-428d-901a-64ce17bc17e2" />
 </Solution>
