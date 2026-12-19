@@ -85,3 +85,86 @@
 //		}
 //
 //	}
+
+///**
+// * Definition for singly-linked list.
+// * struct ListNode {
+// *     int val;
+// *     struct ListNode *next;
+// * };
+// */
+//#include<stdio.h>
+//struct ListNode* removeElements(struct ListNode* head, int val) {
+//	struct ListNode* newhead,*newtail;
+//	newhead=newtail = NULL;
+//	struct ListNode* pcur = head;
+//	while (pcur != NULL)
+//	{
+//		if (pcur->val != val)
+//		{
+//			if (newtail == NULL)
+//			{
+//				newhead = newtail = pcur;
+//			}
+//			else
+//			{
+//				newtail->next = pcur;
+//				newtail = newtail->next;
+//			}
+//		}
+//		pcur = pcur->next;
+//		
+//	}
+//	if (newtail)
+//		{
+//			newtail->next = NULL;
+//		}
+//	return newhead;
+//}
+ #include<stdio.h>
+///**
+// * Definition for singly-linked list.
+// * struct ListNode {
+// *     int val;
+// *     struct ListNode *next;
+// * };
+// */
+//struct ListNode* reverseList(struct ListNode* head) {
+//    struct ListNode* pcur = head;
+//    struct ListNode* newhead = NULL;
+//    while (pcur != NULL)
+//    {
+//        struct ListNode* next = pcur->next;
+//        pcur->next = newhead;
+//        newhead = pcur;
+//        pcur = next;
+//    }
+//    return newhead;
+//
+//}
+///**
+// * Definition for singly-linked list.
+// * struct ListNode {
+// *     int val;
+// *     struct ListNode *next;
+// * };
+// */
+//struct ListNode* reverseList(struct ListNode* head) {
+//	if (head == NULL)
+//	{
+//		return head;
+//   }
+//	struct ListNode* ni, * n2, * n3;
+//	n1 = NULL, n2 = head, n3 = n2->next;
+//	while (n2)
+//	{
+//		n2->next = n1;
+//		n1 = n2;
+//		n2 = n3;
+//		if (n3)
+//		{
+//			n3 = n3->next;
+//		}
+//	}
+//	return n1;
+//}
