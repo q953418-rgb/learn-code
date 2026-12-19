@@ -4,11 +4,11 @@
 #include<assert.h>
 #include<stdbool.h>
 typedef int LTDataType;
-typedef struct ListNode
+typedef struct listNode
 {
 	LTDataType data;
-	struct ListNode* next;
-	struct ListNode* prev;
+	struct listNode* next;
+	struct listNode* prev;
 }listNode;
 //void ltinit(listNode** pphead);
 listNode* ltinit();
