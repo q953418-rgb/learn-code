@@ -1509,93 +1509,173 @@
 //
 //    return 0;
 //}
+//#include <stdio.h>
+//
+//#define STUDENTS 4
+//#define COURSES 5
+//
+//// 1. 求每位同学平均分，保存在 aver[4]
+//void calc_aver(int* psc, int* pa) {
+//    int i, j;
+//    for (i = 0; i < STUDENTS; i++) {
+//        int sum = 0;
+//        for (j = 0; j < COURSES; j++) {
+//            sum += *(psc + i * COURSES + j);
+//        }
+//        pa[i] = sum / COURSES; // 若需小数可改 aver 为 float/double
+//    }
+//}
+//
+//// 2. 求第一门课程平均分，并输出课程名称和分数
+//void av1(char (*pco)[10], int* psc) {
+//    int i, sum = 0;
+//    for (i = 0; i < STUDENTS; i++) {
+//        sum += *(psc + i * COURSES + 0);
+//    }
+//    printf("Course: %s, Average: %.2f\n", pco[0], (double)sum / STUDENTS);
+//}
+//
+//// 3. 找出有两门以上（> 2 门）课程不及格（< 60）的学生，输出学号、全部成绩及平均分
+//void fal2(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
+//    int i, j;
+//    (void)cou;
+//    printf("\nStudents failing more than 2 courses:\n");
+//    for (i = 0; i < STUDENTS; i++) {
+//        int fail_cnt = 0;
+//        for (j = 0; j < COURSES; j++) {
+//            if (*(pscore + i * COURSES + j) < 60) {
+//                fail_cnt++;
+//            }
+//        }
+//        if (fail_cnt > 2) {
+//            printf("ID: %d | Scores:", num[i]);
+//            for (j = 0; j < COURSES; j++) {
+//                printf(" %d", *(pscore + i * COURSES + j));
+//            }
+//            printf(" | Avg: %d\n", aver[i]);
+//        }
+//    }
+//}
+//
+//// 4. 找出平均成绩 >= 90 或全部课程成绩 >= 85 的学生并输出
+//void good(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
+//    int i, j;
+//    (void)cou;
+//    printf("\nExcellent students (avg >= 90 or all scores >= 85):\n");
+//    for (i = 0; i < STUDENTS; i++) {
+//        int all_ge_85 = 1;
+//        for (j = 0; j < COURSES; j++) {
+//            if (*(pscore + i * COURSES + j) < 85) {
+//                all_ge_85 = 0;
+//            }
+//        }
+//        if (aver[i] >= 90 || all_ge_85) {
+//            printf("ID: %d | Scores:", num[i]);
+//            for (j = 0; j < COURSES; j++) {
+//                printf(" %d", *(pscore + i * COURSES + j));
+//            }
+//            printf(" | Avg: %d\n", aver[i]);
+//        }
+//    }
+//}
+//
+//int main(void) {
+//    char course[COURSES][10] = { "Math", "CProg", "English", "Physics", "History" };
+//    int num[STUDENTS] = { 1001, 1002, 1003, 1004 };
+//    int score[STUDENTS][COURSES] = {
+//        { 92, 95, 90, 91, 94 },
+//        { 50, 55, 58, 45, 80 },
+//        { 86, 88, 87, 89, 85 },
+//        { 75, 80, 70, 68, 72 }
+//    };
+//    int aver[STUDENTS];
+//    int* pscore = &score[0][0];
+//    char (*pcourse)[10] = course;
+//
+//    calc_aver(pscore, aver);
+//    av1(pcourse, pscore);
+//    fal2(course, num, pscore, aver);
+//    good(course, num, pscore, aver);
+//
+//    return 0;
+//}
 #include <stdio.h>
+#include <stdlib.h>
 
-#define STUDENTS 4
-#define COURSES 5
+#define LEN sizeof(struct Stu)
 
-// 1. 求每位同学平均分，保存在 aver[4]
-void calc_aver(int* psc, int* pa) {
-    int i, j;
-    for (i = 0; i < STUDENTS; i++) {
-        int sum = 0;
-        for (j = 0; j < COURSES; j++) {
-            sum += *(psc + i * COURSES + j);
-        }
-        pa[i] = sum / COURSES; // 若需小数可改 aver 为 float/double
+struct Stu
+{
+    int num;
+    float score;
+    struct Stu* next;
+};
+
+int main()
+{
+    struct Stu* head, * p1, * p2;
+    int n = 0;
+
+    head = NULL;
+
+    p1 = p2 = (struct Stu*)malloc(LEN);
+
+    if (p1 == NULL)
+        return 1;
+
+    printf("num score\n");
+    if (scanf("%d%f", &p1->num, &p1->score) != 2)
+    {
+        free(p1);
+        return 1;
     }
-}
 
-// 2. 求第一门课程平均分，并输出课程名称和分数
-void av1(char (*pco)[10], int* psc) {
-    int i, sum = 0;
-    for (i = 0; i < STUDENTS; i++) {
-        sum += *(psc + i * COURSES + 0);
+    while (p1->num != 0)
+    {
+        n++;
+
+        if (n == 1)
+            head = p1;
+        else
+            p2->next = p1;
+
+        p2 = p1;
+
+        p1 = (struct Stu*)malloc(LEN);
+
+        if (p1 == NULL)
+            break;
+
+        printf("num score\n");
+
+        if (scanf("%d%f", &p1->num, &p1->score) != 2)
+            break;
     }
-    printf("Course: %s, Average: %.2f\n", pco[0], (double)sum / STUDENTS);
-}
 
-// 3. 找出有两门以上（> 2 门）课程不及格（< 60）的学生，输出学号、全部成绩及平均分
-void fal2(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
-    int i, j;
-    (void)cou;
-    printf("\nStudents failing more than 2 courses:\n");
-    for (i = 0; i < STUDENTS; i++) {
-        int fail_cnt = 0;
-        for (j = 0; j < COURSES; j++) {
-            if (*(pscore + i * COURSES + j) < 60) {
-                fail_cnt++;
-            }
-        }
-        if (fail_cnt > 2) {
-            printf("ID: %d | Scores:", num[i]);
-            for (j = 0; j < COURSES; j++) {
-                printf(" %d", *(pscore + i * COURSES + j));
-            }
-            printf(" | Avg: %d\n", aver[i]);
-        }
+    free(p1);
+
+    if (head != NULL)
+    {
+        p2->next = NULL;
+
+        p1 = head;
+
+        do
+        {
+            printf("num%d,score%f\n",
+                p1->num, p1->score);
+
+            p1 = p1->next;
+
+        } while (p1 != NULL);
     }
-}
 
-// 4. 找出平均成绩 >= 90 或全部课程成绩 >= 85 的学生并输出
-void good(char cou[COURSES][10], int num[], int* pscore, int aver[]) {
-    int i, j;
-    (void)cou;
-    printf("\nExcellent students (avg >= 90 or all scores >= 85):\n");
-    for (i = 0; i < STUDENTS; i++) {
-        int all_ge_85 = 1;
-        for (j = 0; j < COURSES; j++) {
-            if (*(pscore + i * COURSES + j) < 85) {
-                all_ge_85 = 0;
-            }
-        }
-        if (aver[i] >= 90 || all_ge_85) {
-            printf("ID: %d | Scores:", num[i]);
-            for (j = 0; j < COURSES; j++) {
-                printf(" %d", *(pscore + i * COURSES + j));
-            }
-            printf(" | Avg: %d\n", aver[i]);
-        }
+    while (head != NULL)
+    {
+        p1 = head;
+        head = head->next;
+        free(p1);
     }
-}
-
-int main(void) {
-    char course[COURSES][10] = { "Math", "CProg", "English", "Physics", "History" };
-    int num[STUDENTS] = { 1001, 1002, 1003, 1004 };
-    int score[STUDENTS][COURSES] = {
-        { 92, 95, 90, 91, 94 },
-        { 50, 55, 58, 45, 80 },
-        { 86, 88, 87, 89, 85 },
-        { 75, 80, 70, 68, 72 }
-    };
-    int aver[STUDENTS];
-    int* pscore = &score[0][0];
-    char (*pcourse)[10] = course;
-
-    calc_aver(pscore, aver);
-    av1(pcourse, pscore);
-    fal2(course, num, pscore, aver);
-    good(course, num, pscore, aver);
 
     return 0;
 }
