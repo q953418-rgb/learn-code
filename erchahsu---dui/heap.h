@@ -25,3 +25,4 @@ HPDataType HPTop(HP* php);
 
 // 判空
 bool HPEmpty(HP* php);
+int HPSize(HP* php);

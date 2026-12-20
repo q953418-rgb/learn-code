@@ -8,41 +8,7 @@ void arrPrint(int* arr, int n)
 	}
 	printf("\n");
 }
-void BubbleSort(int* arr, int n)
-{
-	for (int i = 0; i < n; i++)
-	{
-		for (int j = 0; j < n - i - 1; j++)
-		{
-			if (arr[j] > arr[j + 1])
-			{
-				Swap(&arr[j], &arr[j + 1]);
-			}
-
-		}
-	}
-}
-
 //堆排序
-void HeapSort1(int* arr, int n)
-{
-	HP hp; //——————借助数据结构堆来实现堆排序
-	HPInit(&hp);
-	for (int i = 0; i < n; i++)
-	{
-		HPPush(&hp, arr[i]);
-	}
-	int i = 0;
-	while (!HPEmpty(&hp))
-	{
-		int top = HPTop(&hp);
-		arr[i++] = top;
-		HPPop(&hp);
-	}
-
-	HPDestroy(&hp);
-}
-
 void HeapSort(int* arr, int n)
 {
 	//建堆——向下调整算法建堆
