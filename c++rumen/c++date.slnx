@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="c++rumen.vcxproj" />
+  <Project Path="c++rumen.vcxproj" Id="a5bde106-1898-4bf6-aec7-4e31928428b0" />
 </Solution>
