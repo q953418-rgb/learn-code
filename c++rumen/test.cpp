@@ -1,40 +1,24 @@
 #include <iostream>
 using namespace std;
 
-void Swap(int x, int y)
-{
-    int tmp = x;
-    x = y;
-    y = tmp;
-}
-
-void Swap(int* x, int* y)
-{
-    int tmp = *x;
-    *x = *y;
-    *y = tmp;
-}
-
-void Swap(int& x, int& y)
-{
-    int tmp = x;
-    x = y;
-    y = tmp;
-}
-
 int main()
 {
-    int a = 10;
-    int b = 20;
+    int x = 10;
+    int y = 20;
 
-    Swap(a, b);
-    cout << a << " " << b << endl;
+    int* p = &x;
+    int*& r = p;//r=&x
 
-    Swap(&a, &b);
-    cout << a << " " << b << endl;
+    *r = 100;//x==100
 
-    Swap(a, b);
-    cout << a << " " << b << endl;
+    r = &y;//p==&y
+
+    *p = 200;//y=200
+
+    cout << x << endl;//
+    cout << y << endl;
+    cout << *p << endl;
+    cout << *r << endl;
 
     return 0;
 }
