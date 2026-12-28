@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="c++jichu(1).vcxproj" />
+  <Project Path="c++jichu(1).vcxproj" Id="e7fb0344-e518-496d-b5cb-5b0ee47c4771" />
 </Solution>
