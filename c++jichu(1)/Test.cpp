@@ -109,3 +109,81 @@
 //    _top = s._top;
 //    _capacity = s._capacity;
 //}
+#include<iostream>
+using namespace std;
+class Date
+{
+public:
+	Date(int year = 1, int month = 1,int day = 1)
+	{
+		_year = year;
+		_month = month;
+		_day = day;
+	}
+	bool operator==( Date& d)
+	{
+		cout << "this：" << this << endl;
+		cout << "&d：" << &d << endl;
+		return _year == d._year
+			&& _month == d._month
+			&& _day == d._day;
+	}
+	bool operator!=(Date& d)
+	{
+		return !(*this == d);
+	}
+	bool operator<(Date& d)
+	{
+		if (_year < d._year)
+		{
+			return true;
+		}
+		else if (_year==d._year )
+		{
+			if (_month < d._month)
+			{
+				return true;
+			}else
+				if (_month ==d._month)
+				{
+					if (_day < d._day)
+					{
+						return true;
+					}
+				}	
+		}
+		return false;
+	}
+	bool operator<=(Date& d)
+	{
+		return *this < d || *this == d;
+	}
+	bool operator>(Date& d)
+	{
+		return !(*this <=d);
+	}
+	bool operator>=(Date& d)
+	{
+		return !(*this < d);
+	}
+
+private :
+		int _year;
+	int _month;
+	int _day;
+
+};
+	int main()
+	{
+		Date d1(2025, 12, 31);
+		Date d2(2026, 1, 1);
+
+		cout << (d1 == d2) << endl;
+		cout << (d1 != d2) << endl;
+		cout << (d1 < d2) << endl;
+		cout << (d1 <= d2) << endl;
+		cout << (d1 > d2) << endl;
+		cout << (d1 >= d2) << endl;
+
+		return 0;
+	}
